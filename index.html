@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineArnon | Ingressos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="#"><span class="marca-icone">▶</span> CineArnon</a>
+        <span class="topo-legenda">Sua próxima sessão começa aqui</span>
+    </header>
+
+    <main class="container">
+        <section class="apresentacao">
+            <div>
+                <p class="sobretitulo">BILHETERIA ONLINE</p>
+                <h1>Escolha seu filme.<br><span>Prepare a pipoca.</span></h1>
+                <p class="intro">Selecione o filme, o horário e o tipo de ingresso para concluir sua compra.</p>
+            </div>
+            <div class="claquete" aria-hidden="true">🎬</div>
+        </section>
+
+        <section class="painel">
+            <div class="titulo-secao">
+                <div>
+                    <p class="passo">PASSO 1</p>
+                    <h2>Escolha seu filme</h2>
+                </div>
+                <span class="contador" id="contadorFilmes">Carregando...</span>
+            </div>
+            <div id="listaFilmes" class="filmes">
+                <p class="carregando">Carregando filmes...</p>
+            </div>
+        </section>
+
+        <section class="painel">
+            <div class="titulo-secao">
+                <div>
+                    <p class="passo">PASSO 2</p>
+                    <h2>Configure seu ingresso</h2>
+                </div>
+            </div>
+
+            <form id="formCompra">
+                <div class="campo-grupo">
+                    <label class="rotulo">Tipo de ingresso</label>
+                    <div class="opcoes-tipo">
+                        <label class="opcao-tipo">
+                            <input type="radio" name="tipo" value="COMUM" checked>
+                            <span class="opcao-conteudo">
+                                <strong>Comum</strong>
+                                <small>Inteira R$ 24 · Meia R$ 12</small>
+                            </span>
+                        </label>
+                        <label class="opcao-tipo vip">
+                            <input type="radio" name="tipo" value="VIP">
+                            <span class="opcao-conteudo">
+                                <strong>VIP ✦</strong>
+                                <small>Inteira R$ 48 · Meia R$ 24</small>
+                                <small class="beneficio">Acesso à lanchonete</small>
+                            </span>
+                        </label>
+                    </div>
+                    <p class="ajuda">Filmes 3D estão disponíveis somente para ingresso VIP.</p>
+                </div>
+
+                <div class="grade-campos">
+                    <div class="campo-grupo">
+                        <label for="horario" class="rotulo">Horário da sessão</label>
+                        <select id="horario" name="horario" required>
+                            <option value="">Selecione um horário</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:30">16:30</option>
+                            <option value="19:00">19:00</option>
+                            <option value="21:30">21:30</option>
+                        </select>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="inteiras" class="rotulo">Ingressos inteiros</label>
+                        <input id="inteiras" name="inteiras" type="number" min="0" max="20" value="1" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="meias" class="rotulo">Meias-entradas</label>
+                        <input id="meias" name="meias" type="number" min="0" max="20" value="0" required>
+                    </div>
+                </div>
+
+                <div class="resumo-rapido">
+                    <span>Estimativa do pedido</span>
+                    <strong id="estimativa">R$ 24,00</strong>
+                </div>
+
+                <button class="botao-comprar" type="submit">Finalizar compra <span>→</span></button>
+                <p class="mensagem" id="mensagem" role="status"></p>
+            </form>
+        </section>
+
+        <section class="painel resultado" id="resultado" hidden>
+            <div class="resultado-topo">
+                <span class="selo-sucesso">✓ Compra realizada</span>
+                <h2>Seu pedido está confirmado!</h2>
+                <p>Confira os detalhes da sua compra.</p>
+            </div>
+            <div id="detalhesCompra" class="detalhes-compra"></div>
+            <div class="total-final">
+                <span>Total a pagar</span>
+                <strong id="totalFinal">R$ 0,00</strong>
+            </div>
+            <button class="botao-secundario" id="novaCompra" type="button">Fazer outra compra</button>
+        </section>
+    </main>
+
+    <footer>© 2026 CineArnon · Projeto acadêmico de Programação Orientada a Objetos</footer>
+</body>
+</html>
